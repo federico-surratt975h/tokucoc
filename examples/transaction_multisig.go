@@ -11,6 +11,7 @@ import (
 	"github.com/tokublock/tokucore/network"
 	"github.com/tokublock/tokucore/xcore"
 	"github.com/tokublock/tokucore/xcore/bip32"
+	"github.com/tokublock/tokucore/xcrypto"
 )
 
 func assertNil(err error) {
@@ -48,10 +49,10 @@ func main() {
 
 	// Redeem script.
 	redeemScript := xcore.NewPayToMultiSigScript(2, aPub, bPub, cPub)
-	multi := redeemScript.GetAddress()
-	fmt.Printf("multi.addr:%v\n", multi.ToString(net))
 	redeem, _ := redeemScript.GetLockingScriptBytes()
 	fmt.Printf("redeem.hex:%x\n", redeem)
+	multi := xcore.NewPayToScriptHashAddress(xcrypto.Hash160(redeem))
+	fmt.Printf("multi.addr:%v\n", multi.ToString(net))
 
 	// Funding.
 	{

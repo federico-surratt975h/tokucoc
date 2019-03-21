@@ -11,6 +11,7 @@ import (
 	"github.com/tokublock/tokucore/network"
 	"github.com/tokublock/tokucore/xcore"
 	"github.com/tokublock/tokucore/xcore/bip32"
+	"github.com/tokublock/tokucore/xcrypto"
 )
 
 func main() {
@@ -31,7 +32,8 @@ func main() {
 
 	// Redeem script.
 	redeemScript := xcore.NewPayToMultiSigScript(2, aPub, bPub, cPub)
-	multi := redeemScript.GetAddress()
+	redeem, _ := redeemScript.GetLockingScriptBytes()
+	multi := xcore.NewPayToScriptHashAddress(xcrypto.Hash160(redeem))
 
 	fmt.Printf("multisig.address(mainet):\t%s\n", multi.ToString(network.MainNet))
 }
